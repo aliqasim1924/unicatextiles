@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { QRCode } from "@/components/qr/QRCode";
 import { useEffect, useState, useRef } from "react";
 import { supabaseBrowserClient } from "@/lib/supabase/browserClient";
-import { generateLabelPdf, LABEL_SIZE_MM, type LabelPdfRow } from "@/lib/qr/generateLabelPdf";
+import { generateLabelPdf, LABEL_SIZE_MM, COMPANY_ADDRESS, type LabelPdfRow } from "@/lib/qr/generateLabelPdf";
 import { getRollQrValue } from "@/lib/qr/getRollQrValue";
 
 type QRData = LabelPdfRow;
@@ -412,9 +412,10 @@ export default function QRPrintPage() {
 
               {/* Bottom Banner */}
               <div
-                className={`flex h-[13mm] w-full items-center justify-center text-xs font-black tracking-wider text-white ${headerColorClass}`}
+                className={`flex h-[13mm] w-full flex-col items-center justify-center text-white ${headerColorClass}`}
               >
-                MADE IN SOUTH AFRICA
+                <span className="text-xs font-black leading-tight tracking-wider">MADE IN SOUTH AFRICA</span>
+                <span className="mt-[1mm] text-[9px] font-medium leading-tight">{COMPANY_ADDRESS}</span>
               </div>
             </article>
           );

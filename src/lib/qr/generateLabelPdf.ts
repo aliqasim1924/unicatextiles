@@ -7,6 +7,8 @@ import jsPDF from "jspdf";
 import { getRollQrValue } from "@/lib/qr/getRollQrValue";
 
 export const LABEL_SIZE_MM = 100;
+export const COMPANY_ADDRESS =
+  "304 Edison Road, Pretoria West Industrial, Gauteng, 0183";
 
 export interface LabelPdfRow {
   qr_code: string;
@@ -211,7 +213,11 @@ function drawLabel(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(255, 255, 255);
-  doc.text("MADE IN SOUTH AFRICA", size / 2, 95, { align: "center" });
+  doc.text("MADE IN SOUTH AFRICA", size / 2, 92.5, { align: "center" });
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7);
+  doc.text(COMPANY_ADDRESS, size / 2, 97, { align: "center" });
 }
 
 export async function generateLabelPdf(
