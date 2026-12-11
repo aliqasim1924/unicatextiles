@@ -1,9 +1,0 @@
-web/node_modules
-web/dist
-web/.env
-web/.env.local
-ios/*.xcodeproj
-ios/build
-ios/DerivedData
-xcuserdata/
-.DS_Store

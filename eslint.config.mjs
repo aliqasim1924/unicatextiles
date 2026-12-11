@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Separate project (cricket scorer + iPhone app) with its own tooling.
-    "cricket-live/**",
   ]),
 ]);
 
